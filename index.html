@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tổng hợp góp ý Hội đồng 29/12/2026 — Đề tài Tiền sản giật FMF 2027</title>
-  <meta name="description" content="Báo cáo tổng hợp góp ý Hội đồng xét duyệt thuyết minh đề tài Tiền sản giật FMF 2027, checklist 42 đầu việc (P0/P1/P2) và bảng giải trình chỉnh sửa." />
+  <title>Toàn văn Báo cáo &amp; Checklist Góp ý Hội đồng 29/12/2026 — TSG FMF 2027</title>
+  <meta name="description" content="Toàn văn đầy đủ Báo cáo tổng hợp góp ý Hội đồng và Checklist chỉnh sửa thuyết minh Tiền sản giật FMF 2027." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --bg: #F6F8FA;
@@ -19,15 +20,6 @@
       --accent-hover: #085454;
       --accent-soft: #E6F4F4;
       --border: #DCE3E8;
-      --p0-fg: #B42318;
-      --p0-bg: #FEE4E2;
-      --p0-bd: #FECDCA;
-      --p1-fg: #B54708;
-      --p1-bg: #FEF0C7;
-      --p1-bd: #FEDF89;
-      --p2-fg: #067647;
-      --p2-bg: #DCFAE6;
-      --p2-bd: #ABEFC6;
       --radius: 10px;
       --shadow: 0 1px 2px rgba(19, 32, 44, 0.06);
     }
@@ -39,41 +31,39 @@
       font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Top Nav */
+    /* Top bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 58px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand {
       font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--ink);
+      font-size: 0.96rem;
       display: flex;
       align-items: center;
       gap: 8px;
-      white-space: nowrap;
+      color: var(--ink);
     }
     .brand-dot {
       width: 10px;
@@ -82,298 +72,118 @@
       background: var(--accent);
       display: inline-block;
     }
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .tabs {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .nav-links a {
-      color: var(--muted);
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      font-family: inherit;
       font-size: 0.85rem;
-      font-weight: 500;
-      padding: 6px 10px;
-      border-radius: 6px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
     }
-    .nav-links a:hover, .nav-links a.active {
+    .tab-btn + .tab-btn { border-left: 1px solid var(--border); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .sidebar h3 {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .toc-list a {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink);
+      padding: 4px 8px;
+      border-radius: 5px;
+      line-height: 1.35;
+    }
+    .toc-list a:hover {
       background: var(--accent-soft);
       color: var(--accent);
       text-decoration: none;
     }
-
-    /* Layout */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 30px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #B7DFDF;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-    }
-    .hero-sub {
-      margin: 0;
+    .toc-list a.lvl-3 {
+      padding-left: 20px;
       color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 78ch;
+      font-size: 0.78rem;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-      padding-top: 18px;
+    .progress-box {
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-    }
-    .meta-item {
-      font-size: 0.84rem;
-    }
-    .meta-label {
+      font-size: 0.8rem;
       color: var(--muted);
-      display: block;
-      margin-bottom: 2px;
-      font-size: 0.78rem;
-    }
-    .meta-val { font-weight: 600; color: var(--ink); }
-
-    /* KPI row */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
-    .kpi-num {
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-    .kpi-label { font-size: 0.82rem; color: var(--muted); }
-    .kpi.accent .kpi-num { color: var(--accent); }
-    .kpi.p0 .kpi-num { color: var(--p0-fg); }
-    .kpi.p1 .kpi-num { color: var(--p1-fg); }
-    .kpi.p2 .kpi-num { color: var(--p2-fg); }
-
-    /* Sections */
-    section.block {
-      margin-top: 32px;
-      scroll-margin-top: 72px;
-    }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    h2 {
-      margin: 0;
-      font-size: 1.25rem;
-      letter-spacing: -0.015em;
-    }
-    .section-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-    }
-
-    /* Callout / 7 blockers */
-    .blocker-list {
-      margin: 0;
-      padding-left: 20px;
-      display: grid;
-      gap: 10px;
-    }
-    .blocker-list li {
-      font-size: 0.92rem;
-      padding-left: 4px;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      vertical-align: middle;
-    }
-    .badge-P0 { color: var(--p0-fg); background: var(--p0-bg); border-color: var(--p0-bd); }
-    .badge-P1 { color: var(--p1-fg); background: var(--p1-bg); border-color: var(--p1-bd); }
-    .badge-P2 { color: var(--p2-fg); background: var(--p2-bg); border-color: var(--p2-bd); }
-
-    /* Council cards */
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .score-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .score-card:hover { border-color: var(--accent); }
-    .score-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .score-name { font-weight: 700; font-size: 0.94rem; margin-bottom: 2px; }
-    .score-role { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
-    .score-val { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-    .score-val span { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
-
-    .member-panel ul {
-      margin: 10px 0 0;
-      padding-left: 20px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.91rem;
-    }
-    .src-tag {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface-alt);
-      padding: 1px 6px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    /* Controls / Filters */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .btn-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .btn-filter {
-      border: none;
-      background: transparent;
-      padding: 7px 12px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .btn-filter + .btn-filter { border-left: 1px solid var(--border); }
-    .btn-filter.active {
-      background: var(--accent);
-      color: #fff;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 210px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      background: var(--surface);
-      color: var(--ink);
-    }
-    .btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--surface-alt); }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-
-    /* Progress bar */
-    .progress-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 14px;
-    }
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-      gap: 12px;
-      flex-wrap: wrap;
     }
     .progress-bar {
-      height: 10px;
+      height: 8px;
       background: var(--surface-alt);
       border-radius: 999px;
       overflow: hidden;
+      margin: 6px 0;
     }
     .progress-fill {
       height: 100%;
@@ -382,783 +192,309 @@
       transition: width 0.2s ease;
     }
 
-    /* Checklist items */
-    .group-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      margin: 18px 0 8px;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .group-count { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-    .task-list {
-      display: grid;
-      gap: 8px;
-    }
-    .task-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
+    /* Main Markdown Article */
+    .article-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      transition: opacity 0.15s ease, background 0.15s ease;
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      box-shadow: var(--shadow);
+      min-width: 0;
     }
-    .task-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
+
+    .md-content h1 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+      color: var(--ink);
+    }
+    .md-content h2 {
+      font-size: 1.3rem;
+      margin: 30px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      scroll-margin-top: 76px;
+    }
+    .md-content h3 {
+      font-size: 1.05rem;
+      margin: 22px 0 8px;
+      color: var(--ink);
+      scroll-margin-top: 76px;
+    }
+    .md-content p { margin: 10px 0; font-size: 0.94rem; }
+    .md-content blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .md-content blockquote p { margin: 4px 0; }
+    .md-content code {
+      background: var(--surface-alt);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+    }
+    .md-content ul, .md-content ol {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+      font-size: 0.93rem;
+    }
+    .md-content li { margin-bottom: 6px; }
+    .md-content li input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
       accent-color: var(--accent);
       cursor: pointer;
-      flex-shrink: 0;
+      vertical-align: middle;
     }
-    .task-item.done {
-      background: #F9FBFC;
-      opacity: 0.72;
-    }
-    .task-item.done .task-text {
+    .md-content li.checked-item {
+      color: var(--muted);
       text-decoration: line-through;
-      color: var(--muted);
     }
-    .task-body { flex: 1; }
-    .task-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
+    .md-content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
     }
-
-    /* Tables */
-    .table-wrap {
+    .table-scroll {
       overflow-x: auto;
-      background: var(--surface);
+      margin: 14px 0 20px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border-radius: 8px;
     }
-    table {
+    .md-content table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.87rem;
-      min-width: 720px;
+      font-size: 0.86rem;
+      min-width: 680px;
     }
-    th, td {
-      text-align: left;
-      padding: 12px 14px;
+    .md-content th, .md-content td {
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      text-align: left;
     }
-    th {
+    .md-content th {
       background: var(--surface-alt);
       font-weight: 600;
-      font-size: 0.8rem;
       color: var(--ink);
     }
-    tr:last-child td { border-bottom: none; }
-    td textarea, td input[type="text"] {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.84rem;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #FAFCFD;
-      color: var(--ink);
-      resize: vertical;
-    }
-    td textarea:focus, td input[type="text"]:focus {
-      outline: 2px solid var(--accent-soft);
-      border-color: var(--accent);
-      background: #fff;
-    }
+    .md-content tr:last-child td { border-bottom: none; }
 
-    /* Open questions grid */
-    .open-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
+    /* Priority inline tags */
+    .p-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      vertical-align: middle;
     }
-    .open-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      font-size: 0.89rem;
-    }
-    .open-card h3 {
-      margin: 0 0 8px;
-      font-size: 0.96rem;
-      color: var(--accent);
-    }
-    .open-card ul {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 5px;
-    }
+    .p-P0 { color: #B42318; background: #FEE4E2; border-color: #FECDCA; }
+    .p-P1 { color: #B54708; background: #FEF0C7; border-color: #FEDF89; }
+    .p-P2 { color: #067647; background: #DCFAE6; border-color: #ABEFC6; }
 
-    footer {
-      margin-top: 44px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
+    .loading {
+      padding: 40px 0;
+      text-align: center;
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      font-size: 0.95rem;
     }
 
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; }
+      .article-card { padding: 20px 18px; }
+    }
     @media print {
-      .topbar, .toolbar, .btn, .no-print { display: none !important; }
-      body { background: #fff; }
-      .hero, .card, .kpi, .score-card, .table-wrap, .task-item { box-shadow: none; break-inside: avoid; }
+      .topbar, .sidebar, .no-print { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .article-card { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-dot"></span>Hội đồng TSG FMF 2027</div>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#tong-quan">Tổng quan</a>
-        <a href="#hoi-dong">Hội đồng</a>
-        <a href="#huong-dan-sua">Hướng dẫn sửa</a>
-        <a href="#checklist">Checklist (42)</a>
-        <a href="#giai-trinh">Bảng giải trình</a>
-        <a href="#diem-chot">Điểm cần chốt</a>
-      </nav>
+      <div class="brand"><span class="brand-dot"></span>Góp ý Hội đồng TSG FMF 2027</div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-doc="report" type="button">Báo cáo đầy đủ</button>
+        <button class="tab-btn" data-doc="checklist" type="button">Checklist &amp; Bảng giải trình</button>
+      </div>
+      <div class="actions">
+        <a class="btn" id="raw-link" href="./Bao_cao_gop_y_Hoi_dong_29.12.md" download>Tải file .md</a>
+        <button class="btn" onclick="window.print()" type="button">In / Xuất PDF</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- HERO -->
-    <section class="hero" id="tong-quan">
-      <div class="hero-top">
-        <div>
-          <span class="status-pill">Kết luận Hội đồng: ĐỒNG Ý có điều chỉnh</span>
-          <h1>Tổng hợp góp ý Hội đồng &amp; Checklist chỉnh sửa thuyết minh Tiền sản giật FMF 2027</h1>
-          <p class="hero-sub">
-            Tài liệu tương tác tổng hợp từ 3 file ghi âm đầy đủ buổi bảo vệ, 20 trang bản scan <code>Hd tsg 2027.pdf</code>, ghi chú của thành viên nhóm và đối chiếu trực tiếp với thuyết minh + phiếu điều tra v5 đã nộp.
-          </p>
-        </div>
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" onclick="window.print()">In / Xuất PDF</button>
-        </div>
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Mục lục</h3>
+      <ul class="toc-list" id="toc"></ul>
+      <div class="progress-box" id="progress-box" style="display:none;">
+        <div>Tiến độ checklist: <strong id="prog-label">0 / 0</strong></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+        <button class="btn" id="reset-prog" type="button" style="width:100%; justify-content:center; margin-top:4px;">Đặt lại dấu tích</button>
       </div>
+    </aside>
 
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span class="meta-label">Quyết định &amp; Ngày họp</span>
-          <span class="meta-val">QĐ 2829/QĐ-ĐHTN (17/12/2026) · Họp 29/12/2026</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Thành phần tham dự</span>
-          <span class="meta-val">7/7 thành viên Hội đồng (Vắng: 0)</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Chuyển địa điểm nghiên cứu</span>
-          <span class="meta-val">BVĐK Thiện Hạnh → BV ĐHYD Buôn Ma Thuột (BUH)</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Chủ nhiệm / Nhóm sinh viên</span>
-          <span class="meta-val">SV. Hồ Kim Thành (YK25) &amp; nhóm nghiên cứu</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- KPI -->
-    <div class="kpi-grid">
-      <div class="kpi accent">
-        <div class="kpi-num">42</div>
-        <div class="kpi-label">Tổng đầu việc cần chỉnh sửa</div>
-      </div>
-      <div class="kpi p0">
-        <div class="kpi-num">28</div>
-        <div class="kpi-label">Ưu tiên P0 (Bắt buộc trước triển khai)</div>
-      </div>
-      <div class="kpi p1">
-        <div class="kpi-num">10</div>
-        <div class="kpi-label">Ưu tiên P1 (Quan trọng về khoa học)</div>
-      </div>
-      <div class="kpi p2">
-        <div class="kpi-num">4</div>
-        <div class="kpi-label">Ưu tiên P2 (Hoàn thiện &amp; trình bày)</div>
-      </div>
-    </div>
-
-    <!-- 7 P0 BLOCKERS -->
-    <div class="card">
-      <h2 style="margin-bottom:10px;">7 điểm chặn quan trọng nhất (<code>P0</code> — bắt buộc xử lý trước khi thu mẫu)</h2>
-      <ol class="blocker-list">
-        <li><strong>Nguồn chi xét nghiệm (1,5–2 triệu đồng/ca) &amp; Y đức:</strong> Không viết như thể nghiên cứu bắt bệnh nhân tự trả tiền xét nghiệm. Viết rõ chỉ tuyển thai phụ tự nguyện sàng lọc thường quy; nhóm chỉ trích xuất dữ liệu từ <strong>LabConn</strong> và bàn luận <strong>sai lệch chọn mẫu</strong>.</li>
-        <li><strong>Tuổi &lt; 18 &amp; Giấy đồng ý phụ huynh:</strong> Hội đồng chốt <strong>KHÔNG loại trừ thai phụ &lt; 18 tuổi</strong> (nhóm nguy cơ cao TSG). Giữ trong tiêu chuẩn chọn và bổ sung <strong>giấy đồng ý của bố/mẹ hoặc người giám hộ hợp pháp</strong>.</li>
-        <li><strong>Cỡ mẫu &amp; Chọn mẫu:</strong> Tăng cỡ mẫu từ <code>153</code> lên <strong>≥ 300 ca</strong> (đổi <code>d = 0,05 → 0,03</code>, <code>p = 0,10</code> ⇒ <code>n = 385</code>; +10% dự phòng ≈ <strong>424–428 ca</strong>). Chuyển sang <strong>chọn mẫu hệ thống phân bổ theo thời gian trong 3–5 tháng</strong>.</li>
-        <li><strong>Quy trình 2 bước thực tế tại BUH:</strong> Sửa Mục 14.1 (không phải nhóm tự nhập FMF). Ghi rõ: (1) phỏng vấn sau lấy máu lúc <code>11w–13w6d</code> → (2) truy xuất kết quả FMF từ <strong>LabConn</strong> sau <code>~7–10 ngày</code>.</li>
-        <li><strong>Làm lại Bảng biến số &amp; Mã hóa:</strong> Chuyển <code>MAP, CRL, NT, UtA-PI, PlGF</code> sang đầu vào/độc lập; tách 2 biến kết quả FMF; bổ sung <strong>mẹ ruột bị TSG</strong>; đồng nhất <code>0: Không, 1: Có</code>; gộp <code>Con so/Con rạ</code>; bỏ chữ “Tiền sử” trước ĐTĐ 1/2 &amp; THA mạn; sửa <code>Trình độ học vấn → Thứ tự</code>.</li>
-        <li><strong>Phần mềm, Bìa, Tiến độ &amp; Dự toán:</strong> Thay <strong>SPSS 27.0 → JASP hoặc R</strong>; bỏ <code>/ cơ sở trọng điểm</code>; sửa Bảng 15.2 từ <code>03/2025</code> &amp; <code>2026</code> → <strong>2027</strong>; sửa lỗi tính thù lao Chủ nhiệm (<code>2.880.000đ</code> vs <code>2.800.000đ</code>) và cân đối Khoản 6 dưới trần <code>15.000.000đ</code>.</li>
-        <li><strong>Bảng câm dự kiến kết quả:</strong> Soạn đầy đủ bộ bảng trống cho phần Kết quả và <strong>gửi riêng TS. Thái Quang Hùng</strong> duyệt.</li>
-      </ol>
-    </div>
-
-    <!-- COUNCIL -->
-    <section class="block" id="hoi-dong">
-      <div class="section-head">
-        <h2>1. Điểm đánh giá &amp; Góp ý theo từng thành viên Hội đồng</h2>
-        <span class="section-note">Chọn từng thành viên để xem chi tiết góp ý</span>
-      </div>
-      <div class="score-grid" id="member-cards"></div>
-      <div class="card member-panel" id="member-detail"></div>
-    </section>
-
-    <!-- REVISION GUIDE -->
-    <section class="block" id="huong-dan-sua">
-      <div class="section-head">
-        <h2>2. Hướng dẫn chỉnh sửa chi tiết theo từng mục tài liệu</h2>
-        <span class="section-note" id="guide-count"></span>
-      </div>
-      <div class="toolbar">
-        <div class="btn-group" id="guide-priority-filter">
-          <button class="btn-filter active" data-val="ALL">Tất cả</button>
-          <button class="btn-filter" data-val="P0">P0</button>
-          <button class="btn-filter" data-val="P1">P1</button>
-          <button class="btn-filter" data-val="P2">P2</button>
-        </div>
-        <input class="search-input" id="guide-search" type="search" placeholder="Tìm theo mục, biến số, SPSS, Aspirin, cỡ mẫu, LabConn..." />
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:17%;">Mục / Tài liệu</th>
-              <th style="width:13%;">Vị trí hiện tại</th>
-              <th style="width:24%;">Góp ý của Hội đồng</th>
-              <th style="width:8%;">Ưu tiên</th>
-              <th style="width:38%;">Hướng chỉnh sửa cụ thể</th>
-            </tr>
-          </thead>
-          <tbody id="guide-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE CHECKLIST -->
-    <section class="block" id="checklist">
-      <div class="section-head">
-        <h2>3. Checklist hành động tương tác (42 đầu việc)</h2>
-        <span class="section-note">Tiến độ tự động lưu trên trình duyệt</span>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="progress-text">Đã hoàn thành <strong>0 / 42</strong> đầu việc (0%)</span>
-          <button class="btn no-print" id="reset-checklist">Đặt lại tiến độ</button>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-      </div>
-
-      <div class="toolbar">
-        <div class="btn-group" id="task-priority-filter">
-          <button class="btn-filter active" data-val="ALL">Tất cả</button>
-          <button class="btn-filter" data-val="P0">P0</button>
-          <button class="btn-filter" data-val="P1">P1</button>
-          <button class="btn-filter" data-val="P2">P2</button>
-        </div>
-        <div class="btn-group" id="task-doc-filter">
-          <button class="btn-filter active" data-val="ALL">Mọi tài liệu</button>
-          <button class="btn-filter" data-val="Thuyết minh">Thuyết minh (25)</button>
-          <button class="btn-filter" data-val="Phiếu điều tra">Phiếu v5→v6 (10)</button>
-          <button class="btn-filter" data-val="Hồ sơ bổ sung">Hồ sơ bổ sung (7)</button>
-        </div>
-        <input class="search-input" id="task-search" type="search" placeholder="Lọc nhanh công việc..." />
-      </div>
-
-      <div id="checklist-container"></div>
-    </section>
-
-    <!-- EXPLANATION TABLE -->
-    <section class="block" id="giai-trinh">
-      <div class="section-head">
-        <h2>4. Mẫu Bảng giải trình chỉnh sửa (25 nội dung)</h2>
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="export-csv">Xuất file CSV (Excel)</button>
-          <button class="btn" id="clear-explain">Xóa nội dung nháp</button>
-        </div>
-      </div>
-      <p class="section-note" style="margin-top:-6px; margin-bottom:12px;">
-        Nhập trực tiếp nội dung giải trình và vị trí trang đã sửa; dữ liệu tự động lưu trên trình duyệt và có thể xuất CSV để dán vào Word nộp Hội đồng.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:5%;">STT</th>
-              <th style="width:33%;">Nội dung góp ý của Hội đồng</th>
-              <th style="width:42%;">Ý kiến giải trình &amp; Nội dung đã chỉnh sửa</th>
-              <th style="width:20%;">Vị trí đã sửa (Mục/Trang)</th>
-            </tr>
-          </thead>
-          <tbody id="explain-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- OPEN QUESTIONS -->
-    <section class="block" id="diem-chot">
-      <div class="section-head">
-        <h2>5. Các điểm nhóm &amp; GVHD cần thống nhất chốt</h2>
-        <span class="section-note">Lưu ý: Trong ghi âm/scan chưa nêu hạn nộp bản sửa</span>
-      </div>
-      <div class="open-grid">
-        <div class="open-card">
-          <h3>1. Tên đề tài cuối cùng</h3>
-          <ul>
-            <li><strong>TS. Thái Quang Hùng (khuyến nghị):</strong> “Tỷ lệ nguy cơ cao tiền sản giật và một số yếu tố liên quan ở thai phụ quý I qua sàng lọc FMF tại Bệnh viện Đại học Y Dược Buôn Ma Thuột năm 2027”.</li>
-            <li>Thống nhất dùng <strong>“thai phụ”</strong> (không dùng “sản phụ”).</li>
-          </ul>
-        </div>
-        <div class="open-card">
-          <h3>2. Mốc dự báo FMF chính</h3>
-          <ul>
-            <li>Xác nhận với Khoa Xét nghiệm BUH xem <strong>LabConn</strong> trả những dòng nào: <code>&lt; 34 tuần</code>, <code>&lt; 37 tuần</code> hay kết luận chung.</li>
-            <li>Chốt 1 mốc chính cho MT1, các mốc còn lại tách bảng phụ riêng.</li>
-          </ul>
-        </div>
-        <div class="open-card">
-          <h3>3. Biến Hỗ trợ sinh sản (2 vs 3 nhóm)</h3>
-          <ul>
-            <li>Nếu LabConn lưu 3 nhóm (<code>Tự nhiên / IVF / Kích trứng không IVF</code>) thì tách 3 nhóm theo chuẩn FMF.</li>
-            <li>Nếu chỉ lưu 2 nhóm thì giữ 2 nhóm và ghi rõ trong Phương pháp/Hạn chế.</li>
-          </ul>
-        </div>
-        <div class="open-card">
-          <h3>4. Cỡ mẫu &amp; Trần kinh phí 15 triệu</h3>
-          <ul>
-            <li>Chọn <code>424</code> ca (<code>385 × 1,1</code>) hay <code>428</code> ca (<code>385 / 0,9</code>) hay <code>≥ 300</code> ca tùy lưu lượng 3–5 tháng tại BUH.</li>
-            <li>Quyết định phương án cân đối Khoản 6 (đang <code>6.120.000đ</code> cho 153 phiếu).</li>
-          </ul>
-        </div>
-        <div class="open-card">
-          <h3>5. Thủ tục BUH &amp; Hạn nộp bản sửa</h3>
-          <ul>
-            <li>Xác nhận quy trình nộp <strong>HĐĐĐ BUH</strong>, nội quy trực phòng phỏng vấn và quyền truy xuất LabConn.</li>
-            <li>Hỏi <strong>ThS. Lê Ngọc Đan Châu (Thư ký HĐ)</strong> để chốt hạn nộp bản thuyết minh chỉnh sửa.</li>
-          </ul>
-        </div>
-        <div class="open-card">
-          <h3>6. Kiểm chứng chữ viết tay trang 11</h3>
-          <ul>
-            <li>Nếu cần trích điểm chi tiết từng tiêu chí của ThS. Lê Ngọc Đan Châu vào văn bản hành chính, đối chiếu lại ảnh gốc trang 11 file <code>Hd tsg 2027.pdf</code>.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>Tổng hợp từ báo cáo &amp; checklist sau họp Hội đồng ngày 29/12/2026</span>
-      <span>Trường Đại học Tây Nguyên · Khoa Y Dược · Đề tài TSG FMF 2027</span>
-    </footer>
-  </main>
+    <main class="article-card">
+      <article class="md-content" id="content">
+        <div class="loading">Đang tải nội dung đầy đủ từ file Markdown...</div>
+      </article>
+    </main>
+  </div>
 
   <script>
-    const MEMBERS = [
-      {
-        id: "hung",
-        name: "TS. Thái Quang Hùng",
-        role: "Chủ tịch Hội đồng",
-        score: "80",
-        breakdown: "9 / 9 / 9 / 19 / 13 / 2 / 12 / 4 / 3",
-        items: [
-          ["Đồng ý chuyển địa điểm sang <strong>BV Đại học Y Dược Buôn Ma Thuột (BUH)</strong> nếu đảm bảo điều kiện triển khai; cập nhật toàn văn bản.", "Ghi âm số 1: 00:00–00:08"],
-          ["Trang bìa bỏ <code>/ cơ sở trọng điểm</code>, chỉ giữ <strong>Đề tài KH&amp;CN cấp cơ sở</strong>.", "Ghi âm số 1: 00:09–00:36"],
-          ["<strong>Bỏ SPSS 27.0</strong> (không bản quyền) → thay bằng phần mềm miễn phí <strong>JASP</strong> hoặc <strong>R</strong>.", "Ghi âm số 1: 00:40–01:44"],
-          ["Chi phí xét nghiệm <code>1,5–2 triệu/ca</code>: không viết bắt BN trả tiền cho nghiên cứu (vi phạm y đức). Ghi rõ chỉ tuyển thai phụ tự nguyện sàng lọc lâm sàng; đưa <strong>sai lệch chọn mẫu</strong> vào Hạn chế.", "Ghi âm số 1: 01:45–04:40"],
-          ["Minh họa biến phụ thuộc/độc lập: <strong>BMI là phụ thuộc</strong>, chiều cao &amp; cân nặng là độc lập.", "Ghi âm full 31:08–31:25"],
-          ["<strong>Không loại trừ thai phụ &lt; 18 tuổi</strong>; bổ sung <strong>giấy đồng ý của bố/mẹ (người giám hộ)</strong>.", "Ghi âm full 40:20–41:23"],
-          ["Cỡ mẫu <strong>≥ 300</strong> (<code>d = 0,03, p = 0,1</code>); <strong>chọn mẫu hệ thống theo thời gian 3–5 tháng</strong>; đã chọn đơn thai thì không phân tích đa thai nữa.", "Ghi âm full 45:10–59:10"],
-          ["Đổi MT2 từ <em>Mô tả</em> → <strong>Xác định</strong>; làm việc trước với BUH; soạn <strong>bảng câm dự kiến kết quả</strong> gửi riêng thầy duyệt.", "Scan tr. 20 · Ghi âm full 55:40–56:38"],
-          ["Đề xuất tên: <em>“Tỷ lệ nguy cơ cao tiền sản giật và một số yếu tố liên quan ở thai phụ quý I qua sàng lọc FMF tại Bệnh viện Đại học Y Dược Buôn Ma Thuột năm 2027”</em>.", "Ghi âm full 57:20–59:10"]
-        ]
+    const DOCS = {
+      report: {
+        file: "./Bao_cao_gop_y_Hoi_dong_29.12.md",
+        name: "Bao_cao_gop_y_Hoi_dong_29.12.md"
       },
-      {
-        id: "linh",
-        name: "ThS. BSCKII. Phạm Thị Diệu Linh",
-        role: "Thành viên Hội đồng",
-        score: "78",
-        breakdown: "9 / 9 / 8 / 18 / 13 / 2 / 12 / 4 / 3",
-        items: [
-          ["Bổ sung số lượt sàng lọc hằng tháng tại bệnh viện, tỷ lệ đủ bộ chỉ số; phân biệt tỷ lệ sàng lọc dương tính, tỷ lệ phát hiện và tỷ lệ mắc bệnh.", "Scan tr. 1–5"],
-          ["<strong>Lỗi số liệu trang 2:</strong> Câu <em>“42% tử vong mẹ do TSG”</em> không trích dẫn. Đối chiếu BYT 2024 (toàn cầu <code>14–16%</code>) và BYT 2025 (<code>~42/100.000</code> trẻ sinh sống; BHSS <code>25,8%</code>).", "Scan tr. 1–5"],
-          ["<strong>Lỗi trích dẫn lệch số TLTK:</strong> kiểm tra lại <code>Ho [19]</code>, <code>PRESIDE [12]</code> và <code>Cuenca-Gómez [9]</code>.", "Scan tr. 1–5"],
-          ["Tách <strong>2 biến kết quả FMF</strong>: (1) xác suất định lượng (<code>%</code> hoặc <code>1:x</code>); (2) phân nhóm nguy cơ thấp/cao (<code>&lt;1/100</code> vs <code>≥1/100</code>). Ghi rõ mốc <code>&lt;34 tuần</code> và <code>&lt;37 tuần</code>.", "Scan tr. 1–5 · full 42:00–45:05"],
-          ["Sửa <strong>5 biến mã hóa ngược</strong> giữa bảng biến số (<code>0: Có, 1: Không</code>) và phiếu (<code>0: Không, 1: Có</code>); gộp <code>Con so/Con rạ</code>; sửa <code>Trình độ học vấn → Thứ tự</code>.", "Scan tr. 1–5"],
-          ["Cỡ mẫu 153 chỉ cho ~15 ca nguy cơ cao → khó hồi quy đa biến. Cảnh báo nguy cơ <strong>diễn giải vòng lặp</strong> khi phân tích yếu tố đã có trong thuật toán FMF. Báo cáo kèm <strong>KTC 95%</strong>.", "Scan tr. 1–5"],
-          ["Sửa tiến độ Bảng 15.2 (<code>03/2025</code>, <code>2026 → 2027</code>). Kiểm tra <strong>lỗi thù lao Chủ nhiệm</strong> <code>2.880.000đ</code> vs <code>1 × 4.000.000 × 0,7 = 2.800.000đ</code> và cân đối Khoản 6.", "Scan tr. 1–5"]
-        ]
-      },
-      {
-        id: "huong",
-        name: "ThS. BS. Nguyễn Thị Thu Hương",
-        role: "Thành viên (Bộ môn Phụ Sản)",
-        score: "76",
-        breakdown: "8 / 8 / 7 / 20 / 12 / 3 / 11 / 3 / 4",
-        items: [
-          ["MT2 dùng <em>“Mô tả”</em> chưa phù hợp hướng phân tích → đổi sang <strong>“Xác định”</strong> hoặc <strong>“Phân tích”</strong>; bổ sung địa điểm, phạm vi quần thể.", "Scan tr. 6–8 · full 35:02–37:33"],
-          ["Tổng quan trùng lặp nhiều với Mục 11 (Tính cấp thiết) → cần biên tập tách bạch.", "Scan tr. 6–8"],
-          ["Mâu thuẫn đơn thai/đa thai: Mục 13.1.1 chọn đơn thai nhưng Nội dung 2 (<code>15.1.2</code>) lại đưa biến <em>“Thai đơn hay đa thai”</em>.", "Scan tr. 6–8"],
-          ["<strong>Thiếu tiêu chuẩn loại trừ:</strong> phải loại trừ thai phụ <strong>đã dùng Aspirin dự phòng trước sàng lọc</strong>.", "Scan tr. 6–8"],
-          ["Bỏ sót biến <strong>Tiền sử gia đình mắc TSG</strong> ở Bảng biến số và Phiếu điều tra.", "Scan tr. 6–8"],
-          ["Sai mốc năm tiến độ (đăng ký 2027 nhưng bảng ghi 2026, lập phiếu ghi 03/2025).", "Scan tr. 6–8"],
-          ["Lưu ý <strong>2/3 sinh viên là khóa YK25 chưa học và chưa đi lâm sàng Sản</strong> → cần tập huấn &amp; giám sát chặt.", "Scan tr. 6–8"]
-        ]
-      },
-      {
-        id: "chau",
-        name: "ThS. Lê Ngọc Đan Châu",
-        role: "Thư ký HĐ (Bộ môn Phụ Sản)",
-        score: "76",
-        breakdown: "8 / 8 / 7 / 20 / 12 / 3 / 11 / 3 / 4*",
-        items: [
-          ["Tên đề tài hơi ngược; đề nghị làm rõ chủ thể thai phụ, quý I và mô hình FMF.", "Scan tr. 9–12 · full 22:33–24:28"],
-          ["Bổ sung số liệu nền tại BUH; lưu ý bệnh nhân BUH kinh tế cao và <strong>mùa lạnh</strong> tăng HA/nguy cơ TSG → cần rải thời gian 3–5/6 tháng.", "full 26:44–28:35"],
-          ["<strong>Kết quả FMF trả sau 7–10 ngày:</strong> sửa quy trình để nêu rõ lúc nào lấy thông tin, lúc nào trích xuất kết quả.", "Scan tr. 9–12 · full 24:59–26:40"],
-          ["<code>Hỗ trợ sinh sản</code> (3.2): 3 nhóm nếu tự nhập FMF (Tự nhiên / IVF / kích trứng không IVF); hoặc 2 nhóm nếu phòng XN chỉ lưu 2 nhóm.", "Scan tr. 18 · full 28:35–29:22"],
-          ["<code>Hút thuốc lá</code> (3.1): chỉ tính <strong>hút chủ động TRONG thai kỳ hiện tại</strong> (bỏ <em>thụ động</em>).", "Scan tr. 18 · full 29:23–29:56"],
-          ["Bổ sung <code>Tiền sử gia đình</code>: chỉ tính <strong>mẹ ruột bị TSG</strong> (chị/em gái không tính trong FMF).", "full 29:58–30:25"],
-          ["<code>Con so/Con rạ</code> phải gắn mốc tuổi thai <strong>≥ 20–22 tuần</strong>; gộp thành 1 biến <code>Tiền sử sinh con</code>. Đồng nhất mã hóa <code>0: Không, 1: Có</code>.", "full 31:28–32:47"],
-          ["<strong>Bỏ chữ “Tiền sử”</strong> trước ĐTĐ type 1/2 và THA mạn. Chỉ <code>Tiền sử ĐTĐ thai kỳ</code> giữ chữ “Tiền sử” (lần mang thai trước).", "full 32:51–34:00"],
-          ["Chốt rõ mốc nguy cơ FMF (<code>&lt; 34 tuần</code> vs đủ tháng / <code>&lt; 37 tuần</code>) dùng làm kết quả chính.", "full 34:03–34:55"]
-        ]
+      checklist: {
+        file: "./Checklist_chinh_sua_Thuyet_minh_29.12.md",
+        name: "Checklist_chinh_sua_Thuyet_minh_29.12.md"
       }
-    ];
+    };
 
-    const GUIDE_ROWS = [
-      ["Trang bìa / Cấp đề tài", "Bìa (L7)", "Ghi “CẤP CƠ SỞ / CƠ SỞ TRỌNG ĐIỂM”", "P0", "Xóa “/ CƠ SỞ TRỌNG ĐIỂM”, chỉ giữ <strong>ĐỀ TÀI KH&amp;CN CẤP CƠ SỞ</strong>."],
-      ["Tên đề tài", "Bìa, Mục 1, Phiếu v5", "Đọc ngược, thiếu BUH, dùng “sản phụ” chưa chuẩn", "P0", "Chốt: <em>“Tỷ lệ nguy cơ cao tiền sản giật và một số yếu tố liên quan ở thai phụ quý I qua sàng lọc FMF tại Bệnh viện Đại học Y Dược Buôn Ma Thuột năm 2027”</em>. Cập nhật đồng bộ mọi chỗ."],
-      ["Địa điểm nghiên cứu", "Bìa, Mục 9, 12, 13.2, 15.2, 17.2, Phiếu", "Đang ghi BVĐK Thiện Hạnh", "P0", "Thay toàn bộ sang <strong>Bệnh viện Đại học Y Dược Buôn Ma Thuột (BUH)</strong>; cập nhật khoa phối hợp và địa chỉ ứng dụng."],
-      ["Tính cấp thiết", "Mục 11 &amp; 10.1.1.1", "Thiếu số liệu BV; trùng Tổng quan; sai số liệu 42%", "P1", "Sửa số liệu 42% (dẫn BYT 2024: 14–16% toàn cầu; BYT 2025: ~42/100.000 trẻ sinh sống). Bổ sung lượt sàng lọc/tháng tại BUH. Rút gọn trùng lặp."],
-      ["Mục tiêu đề tài", "Mục 12 (L707–L715)", "MT2 dùng “Mô tả”; MT1 cần rõ mẫu số &amp; mốc", "P0", "MT1 nêu rõ mẫu số, mốc dự báo và BUH. MT2 đổi “Mô tả” → <strong>“Xác định”</strong> (hoặc “Phân tích”)."],
-      ["Tổng quan &amp; Trích dẫn", "Mục 10.1–10.2", "Lệch số TLTK: Ho [19], PRESIDE [12], Cuenca [9]", "P1", "Đối chiếu sửa toàn bộ TLTK bị lệch. Bổ sung đoạn phân biệt: tỷ lệ sàng lọc dương tính, tỷ lệ phát hiện (DR), tỷ lệ mắc bệnh."],
-      ["Tiêu chuẩn chọn vào", "Mục 13.1.1", "Loại &lt; 18 gây sai lệch; chưa rõ thời điểm KQ", "P0", "<strong>Bỏ giới hạn ≥ 18 tuổi</strong>; ghi rõ thai phụ &lt; 18 tuổi phải có giấy đồng ý của bố/mẹ (người giám hộ). Giữ đơn thai, 11w–13w6d, tự nguyện sàng lọc thường quy."],
-      ["Tiêu chuẩn loại trừ", "Mục 13.1.2", "Thiếu Aspirin; dị tật thai viết chưa đúng thời điểm", "P0", "Thêm <strong>“đã dùng Aspirin dự phòng trước sàng lọc”</strong>. Sửa dị tật thai thành <em>“tại thời điểm siêu âm sàng lọc quý I”</em>. Khẳng định loại đa thai."],
-      ["Nội dung nghiên cứu", "Mục 15.1.2 (L1537)", "Còn dòng “Thai đơn hay đa thai”", "P0", "Xóa hoàn toàn “Thai đơn hay đa thai” khỏi Nội dung 2, bảng biến số và bảng kết quả."],
-      ["Cỡ mẫu", "Mục 14.2.2", "n = 139 (dự trù 153) chỉ ~15 ca nguy cơ cao", "P0", "Đổi <code>d = 0,05 → 0,03</code> (p = 0,10): n = 384,16 → <strong>385</strong>; +10% dự phòng ≈ <strong>424–428 ca</strong> (tối thiểu ≥ 300)."],
-      ["Chọn mẫu &amp; Mùa lạnh", "Mục 14.2.3", "Chọn liên tiếp ngắn hạn dễ lệch mùa lạnh", "P0", "Chuyển sang <strong>chọn mẫu hệ thống phân bổ theo thời gian 3–5 tháng</strong>; mỗi thai kỳ lấy 1 lần."],
-      ["Quy trình thu thập", "Mục 14.1 (L749–L795)", "Viết sai nhóm tự chạy FMF; thiếu mốc 7–10 ngày", "P0", "Viết lại đúng quy trình 2 bước: (1) phỏng vấn sau lấy máu lúc 11w–13w6d → (2) trích xuất KQ FMF từ <strong>LabConn</strong> sau ~7–10 ngày. Nêu rõ phiên bản FMF, chuẩn hóa MAP, UtA-PI, PlGF, MoM."],
-      ["Bảng biến số &amp; Mã hóa", "Mục 14.2.4", "Sai biến phụ thuộc, thiếu mẹ ruột, ngược mã 0/1", "P0", "Chuyển thông số xét nghiệm/siêu âm sang đầu vào; tách 2 biến KQ FMF (phụ thuộc); thêm <strong>mẹ ruột bị TSG</strong>; đồng nhất <code>0: Không, 1: Có</code>; gộp <code>Con so/Con rạ</code> (≥ 20–22w); hút thuốc chủ động trong thai kỳ; bỏ “Tiền sử” trước ĐTĐ 1/2 &amp; THA mạn; học vấn → Thứ tự."],
-      ["Phần mềm &amp; Phân tích", "Mục 14.2.6 (L1421–1425)", "SPSS 27.0 không bản quyền; thiếu KTC 95%", "P0", "Thay <strong>SPSS 27.0 → JASP hoặc R</strong>. Báo cáo KTC 95%. Cảnh báo không lạm dụng hồi quy đa biến vòng lặp; không bắt buộc theo dõi đến sinh."],
-      ["Đạo đức &amp; Nguồn chi", "Mục 14.3 / Thảo luận", "BN trả 1,5–2tr → y đức &amp; sai lệch chọn mẫu", "P0", "Bổ sung Đạo đức nghiên cứu (HĐĐĐ BUH, tự nguyện, không thu phí nghiên cứu, bảo mật LabConn, giấy đồng ý &lt; 18t). Thêm mục Hạn chế (chi phí, đặc thù BUH, mùa lạnh)."],
-      ["Phiếu điều tra v5 → v6", "File v5 &amp; Phụ lục PDF", "PDF thiếu MoM &amp; Phần 6; v5 thiếu mẹ ruột, Aspirin", "P0", "Cập nhật v5 → v6 (đổi BUH, thêm đơn thai/Aspirin/ngày lấy mẫu &amp; ngày trả KQ/giấy phụ huynh, sửa 3.1–3.6, gộp 4.1, thêm mẹ ruột 4.6) và dán đè vào phụ lục Thuyết minh."],
-      ["Tiến độ thực hiện", "Bảng 15.2", "Còn 03/2025 và toàn bộ năm 2026", "P0", "Sửa toàn bộ sang <strong>2027</strong> (HĐĐĐ → tập huấn YK25 → thu mẫu 3–5 tháng → đối soát LabConn → JASP/R → hội thảo → nghiệm thu 12/2027)."],
-      ["Sản phẩm dự kiến", "Mục 16", "Cần rà soát cột dọc nghiệm thu", "P2", "Rà soát chỉ tiêu sản phẩm đăng ký; bổ sung mô tả bảng phân tầng nguy cơ, tỷ lệ thiếu chỉ số, danh mục biến đối soát."],
-      ["Dự toán kinh phí", "Mục 19", "Lỗi 2.880.000đ vs 2.800.000đ; Khoản 6 theo 153 phiếu", "P0", "Giải trình/sửa thù lao Chủ nhiệm (<code>1 × 4.000.000 × 0,7 = 2.800.000đ</code>). Cân đối Khoản 6 khi tăng cỡ mẫu dưới trần 15 triệu; ghi rõ chi phí XN ngoài đề tài; sửa năm ký 2027."],
-      ["Năng lực &amp; Chuyển giao", "Mục 10.2 / 17", "2/3 SV YK25 chưa đi lâm sàng Sản", "P1", "Phân công kiểm soát siêu âm/XN/nhập liệu; thêm kế hoạch tập huấn &amp; báo cáo sinh hoạt chuyên môn tại BUH."],
-      ["Bảng câm dự kiến KQ", "Tài liệu riêng", "TS. Thái Quang Hùng yêu cầu trực tiếp", "P0", "Soạn bộ bảng trống phần Kết quả (Đặc điểm, Tiền sử, Thông số, Tỷ lệ nguy cơ cao &lt;34w/&lt;37w/chung + KTC 95%, Yếu tố liên quan) gửi riêng thầy Hùng."]
-    ];
+    const STORAGE_KEY = "tsg2027_full_md_checks_v1";
+    const cache = {};
+    let currentDoc = "report";
+    let checkState = {};
+    try { checkState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
 
-    const TASKS = [
-      // 1. Thuyết minh (25: 16 P0, 6 P1, 3 P2)
-      { id: "tm01", doc: "Thuyết minh", p: "P0", text: "Trang bìa: Xóa “/ CƠ SỞ TRỌNG ĐIỂM”, chỉ giữ ĐỀ TÀI KH&CN CẤP CƠ SỞ." },
-      { id: "tm02", doc: "Thuyết minh", p: "P0", text: "Chốt và cập nhật tên đề tài đồng bộ toàn văn bản (dùng “thai phụ”, không dùng “sản phụ”)." },
-      { id: "tm03", doc: "Thuyết minh", p: "P0", text: "Đổi toàn bộ địa điểm BVĐK Thiện Hạnh → Bệnh viện Đại học Y Dược Buôn Ma Thuột (BUH)." },
-      { id: "tm04", doc: "Thuyết minh", p: "P0", text: "Mục tiêu 1 (12.1): Nêu rõ mẫu số, mốc tuổi thai dự báo (< 34w / < 37w / chung) và địa điểm BUH." },
-      { id: "tm05", doc: "Thuyết minh", p: "P0", text: "Mục tiêu 2 (12.2): Đổi động từ “Mô tả” → “Xác định” (hoặc “Phân tích”)." },
-      { id: "tm06", doc: "Thuyết minh", p: "P1", text: "Sửa số liệu 42% tử vong mẹ (10.1.1.1) bằng số liệu BYT 2024 (14–16% toàn cầu) / BYT 2025 (~42/100.000)." },
-      { id: "tm07", doc: "Thuyết minh", p: "P1", text: "Rà soát & sửa trích dẫn lệch số: Ho [19], PRESIDE / Riishede [12], Cuenca-Gómez [9]." },
-      { id: "tm08", doc: "Thuyết minh", p: "P1", text: "Rút gọn phần trùng lặp giữa Mục 10 (Tổng quan) và Mục 11 (Tính cấp thiết)." },
-      { id: "tm09", doc: "Thuyết minh", p: "P1", text: "Bổ sung số liệu nền tại BUH (lượt sàng lọc/tháng, tỷ lệ đủ bộ chỉ số, đặc điểm BN)." },
-      { id: "tm10", doc: "Thuyết minh", p: "P2", text: "Thêm đoạn phân biệt: tỷ lệ sàng lọc dương tính, tỷ lệ phát hiện (DR) và tỷ lệ mắc bệnh." },
-      { id: "tm11", doc: "Thuyết minh", p: "P0", text: "Tiêu chuẩn chọn vào (13.1.1): Bỏ giới hạn ≥ 18 tuổi; ghi rõ cần giấy đồng ý bố/mẹ nếu < 18 tuổi." },
-      { id: "tm12", doc: "Thuyết minh", p: "P0", text: "Tiêu chuẩn loại trừ (13.1.2): Thêm đã dùng Aspirin trước sàng lọc; giới hạn dị tật thai ở quý I; khẳng định loại đa thai." },
-      { id: "tm13", doc: "Thuyết minh", p: "P0", text: "Nội dung nghiên cứu (15.1.2): Xóa dòng “Thai đơn hay đa thai”." },
-      { id: "tm14", doc: "Thuyết minh", p: "P0", text: "Cỡ mẫu (14.2.2): Đổi d = 0,05 → 0,03 (p = 0,10 ⇒ n = 385; +10% dự phòng 424–428 ca, tối thiểu ≥ 300)." },
-      { id: "tm15", doc: "Thuyết minh", p: "P0", text: "Chọn mẫu (14.2.3): Chuyển sang chọn mẫu hệ thống phân bổ theo thời gian trong 3–5 tháng." },
-      { id: "tm16", doc: "Thuyết minh", p: "P0", text: "Quy trình (14.1): Viết lại đúng 2 bước tại BUH (phỏng vấn sau lấy máu → lấy KQ từ LabConn sau 7–10 ngày), nêu rõ phiên bản FMF & chuẩn hóa chỉ số." },
-      { id: "tm17", doc: "Thuyết minh", p: "P0", text: "Bảng biến số (14.2.4): Chuyển MAP/CRL/NT/UtA-PI/PlGF sang đầu vào; tách 2 biến KQ FMF làm biến phụ thuộc." },
-      { id: "tm18", doc: "Thuyết minh", p: "P0", text: "Bảng biến số (14.2.4): Thêm biến Tiền sử gia đình (mẹ ruột bị TSG), đồng nhất mã 0: Không / 1: Có, gộp Con so/Con rạ (≥ 20–22w), sửa hút thuốc/ĐTĐ/THA/học vấn/ART." },
-      { id: "tm19", doc: "Thuyết minh", p: "P0", text: "Phần mềm thống kê (14.2.6): Thay IBM SPSS 27.0 → JASP hoặc R; thêm KTC 95% & cảnh báo hồi quy đa biến." },
-      { id: "tm20", doc: "Thuyết minh", p: "P0", text: "Đạo đức & Nguồn chi: Nêu rõ BN tự nguyện sàng lọc thường quy (không thu phí nghiên cứu), phê duyệt HĐĐĐ BUH, bảo mật LabConn." },
-      { id: "tm21", doc: "Thuyết minh", p: "P1", text: "Bổ sung mục Hạn chế nghiên cứu (sai lệch chọn mẫu do giá thành cao, đặc thù BUH, mùa lạnh)." },
-      { id: "tm22", doc: "Thuyết minh", p: "P0", text: "Tiến độ (Bảng 15.2): Sửa toàn bộ mốc 03/2025 và 2026 → 2027 (gồm tập huấn, thu mẫu 3–5 tháng, nghiệm thu 12/2027)." },
-      { id: "tm23", doc: "Thuyết minh", p: "P0", text: "Kinh phí (Mục 19): Sửa/giải trình thù lao Chủ nhiệm (2.880.000đ vs 2.800.000đ), cân đối Khoản 6 theo cỡ mẫu mới dưới trần 15 triệu, ghi rõ chi phí XN ngoài đề tài, sửa năm ký 2027." },
-      { id: "tm24", doc: "Thuyết minh", p: "P1", text: "Năng lực & Chuyển giao (10.2, 17): Phân công kiểm soát chất lượng, tập huấn 2/3 SV YK25 và báo cáo sinh hoạt chuyên môn BUH." },
-      { id: "tm25", doc: "Thuyết minh", p: "P2", text: "Rà soát Sản phẩm dự kiến (Mục 16) phục vụ nghiệm thu 2027." },
-      { id: "tm26", doc: "Thuyết minh", p: "P2", text: "Dán đè bản Phiếu điều tra v6 mới nhất vào Phụ lục cuối Thuyết minh." },
-
-      // Wait: keep exact count 25 for Thuyết minh by merging tm17+tm18 -> or update count to 43? Let's keep exact 42 (25 Thuyết minh) by combining tm17 & tm18 clearly.
-    ];
-
-    // Fix exact 42 tasks (25 TM, 10 Phiếu, 7 Hồ sơ)
-    TASKS.length = 0;
-    TASKS.push(
-      { id: "tm01", doc: "Thuyết minh", p: "P0", text: "Trang bìa: Xóa “/ CƠ SỞ TRỌNG ĐIỂM”, chỉ giữ ĐỀ TÀI KH&CN CẤP CƠ SỞ." },
-      { id: "tm02", doc: "Thuyết minh", p: "P0", text: "Chốt và cập nhật tên đề tài đồng bộ toàn văn bản (dùng “thai phụ”, không dùng “sản phụ”)." },
-      { id: "tm03", doc: "Thuyết minh", p: "P0", text: "Đổi toàn bộ địa điểm BVĐK Thiện Hạnh → Bệnh viện Đại học Y Dược Buôn Ma Thuột (BUH)." },
-      { id: "tm04", doc: "Thuyết minh", p: "P0", text: "Mục tiêu 1 (12.1): Nêu rõ mẫu số, mốc tuổi thai dự báo (< 34w / < 37w / chung) và địa điểm BUH." },
-      { id: "tm05", doc: "Thuyết minh", p: "P0", text: "Mục tiêu 2 (12.2): Đổi động từ “Mô tả” → “Xác định” (hoặc “Phân tích”)." },
-      { id: "tm06", doc: "Thuyết minh", p: "P1", text: "Sửa số liệu 42% tử vong mẹ (10.1.1.1) bằng số liệu BYT 2024 (14–16% toàn cầu) / BYT 2025 (~42/100.000)." },
-      { id: "tm07", doc: "Thuyết minh", p: "P1", text: "Rà soát & sửa trích dẫn lệch số: Ho [19], PRESIDE / Riishede [12], Cuenca-Gómez [9]." },
-      { id: "tm08", doc: "Thuyết minh", p: "P1", text: "Rút gọn phần trùng lặp giữa Mục 10 (Tổng quan) và Mục 11 (Tính cấp thiết)." },
-      { id: "tm09", doc: "Thuyết minh", p: "P1", text: "Bổ sung số liệu nền tại BUH (lượt sàng lọc/tháng, tỷ lệ đủ bộ chỉ số, đặc điểm BN)." },
-      { id: "tm10", doc: "Thuyết minh", p: "P2", text: "Thêm đoạn phân biệt: tỷ lệ sàng lọc dương tính, tỷ lệ phát hiện (DR) và tỷ lệ mắc bệnh." },
-      { id: "tm11", doc: "Thuyết minh", p: "P0", text: "Tiêu chuẩn chọn vào (13.1.1): Bỏ giới hạn ≥ 18 tuổi; ghi rõ cần giấy đồng ý bố/mẹ nếu < 18 tuổi." },
-      { id: "tm12", doc: "Thuyết minh", p: "P0", text: "Tiêu chuẩn loại trừ (13.1.2): Thêm đã dùng Aspirin trước sàng lọc; giới hạn dị tật thai ở quý I; khẳng định loại đa thai." },
-      { id: "tm13", doc: "Thuyết minh", p: "P0", text: "Nội dung nghiên cứu (15.1.2): Xóa dòng “Thai đơn hay đa thai”." },
-      { id: "tm14", doc: "Thuyết minh", p: "P0", text: "Cỡ mẫu (14.2.2): Đổi d = 0,05 → 0,03 (p = 0,10 ⇒ n = 385; +10% dự phòng 424–428 ca, tối thiểu ≥ 300)." },
-      { id: "tm15", doc: "Thuyết minh", p: "P0", text: "Chọn mẫu (14.2.3): Chuyển sang chọn mẫu hệ thống phân bổ theo thời gian trong 3–5 tháng." },
-      { id: "tm16", doc: "Thuyết minh", p: "P0", text: "Quy trình (14.1): Viết lại đúng 2 bước tại BUH (phỏng vấn sau lấy máu → lấy KQ từ LabConn sau 7–10 ngày), nêu rõ phiên bản FMF & chuẩn hóa chỉ số." },
-      { id: "tm17", doc: "Thuyết minh", p: "P0", text: "Bảng biến số (14.2.4): Chuyển MAP/CRL/NT/UtA-PI/PlGF sang đầu vào; tách 2 biến KQ FMF; thêm mẹ ruột bị TSG; đồng nhất mã 0/1; gộp Con so/Con rạ (≥ 20–22w); sửa hút thuốc/ĐTĐ/THA/học vấn/ART." },
-      { id: "tm18", doc: "Thuyết minh", p: "P0", text: "Phần mềm thống kê (14.2.6): Thay IBM SPSS 27.0 → JASP hoặc R; thêm KTC 95% & cảnh báo hồi quy đa biến." },
-      { id: "tm19", doc: "Thuyết minh", p: "P0", text: "Đạo đức & Nguồn chi: Nêu rõ BN tự nguyện sàng lọc thường quy (không thu phí nghiên cứu), phê duyệt HĐĐĐ BUH, bảo mật LabConn." },
-      { id: "tm20", doc: "Thuyết minh", p: "P1", text: "Bổ sung mục Hạn chế nghiên cứu (sai lệch chọn mẫu do giá thành cao, đặc thù BUH, mùa lạnh)." },
-      { id: "tm21", doc: "Thuyết minh", p: "P0", text: "Tiến độ (Bảng 15.2): Sửa toàn bộ mốc 03/2025 và 2026 → 2027." },
-      { id: "tm22", doc: "Thuyết minh", p: "P0", text: "Kinh phí (Mục 19): Sửa/giải trình thù lao Chủ nhiệm (2.880.000đ vs 2.800.000đ), cân đối Khoản 6 theo cỡ mẫu mới dưới trần 15 triệu, ghi rõ chi phí XN ngoài đề tài." },
-      { id: "tm23", doc: "Thuyết minh", p: "P1", text: "Năng lực & Chuyển giao (10.2, 17): Phân công kiểm soát chất lượng, tập huấn 2/3 SV YK25 và báo cáo sinh hoạt chuyên môn BUH." },
-      { id: "tm24", doc: "Thuyết minh", p: "P2", text: "Rà soát Sản phẩm dự kiến (Mục 16) phục vụ nghiệm thu 2027." },
-      { id: "tm25", doc: "Thuyết minh", p: "P2", text: "Dán đè bản Phiếu điều tra v6 mới nhất vào Phụ lục cuối Thuyết minh." },
-
-      // 2. Phiếu điều tra (10: 7 P0, 2 P1, 1 P2)
-      { id: "ph01", doc: "Phiếu điều tra", p: "P0", text: "Đổi tên đề tài & địa điểm BVĐK Thiện Hạnh → Bệnh viện Đại học Y Dược Buôn Ma Thuột (BUH)." },
-      { id: "ph02", doc: "Phiếu điều tra", p: "P0", text: "Thêm xác nhận đầu phiếu: Tuổi thai, Đơn thai, Chưa dùng Aspirin, Ngày lấy mẫu, Ngày trả KQ LabConn, Giấy đồng ý phụ huynh (< 18t)." },
-      { id: "ph03", doc: "Phiếu điều tra", p: "P0", text: "Mục 3.1 Hút thuốc lá: ghi rõ chủ động TRONG thai kỳ hiện tại; bỏ lựa chọn “2. Thụ động”." },
-      { id: "ph04", doc: "Phiếu điều tra", p: "P0", text: "Mục 3.2 Phương pháp thụ thai: chốt 2 hay 3 nhóm (Tự nhiên / IVF / Kích trứng không IVF) khớp LabConn BUH." },
-      { id: "ph05", doc: "Phiếu điều tra", p: "P0", text: "Mục 3.3, 3.4, 3.6: bỏ chữ “Tiền sử” trước ĐTĐ 1/2, THA mạn. Mục 3.5 ghi rõ ĐTĐ thai kỳ ở lần mang thai trước." },
-      { id: "ph06", doc: "Phiếu điều tra", p: "P0", text: "Mục 4.1: gộp Con so & Con rạ thành 1 dòng Tiền sử sinh con (mốc ≥ 20–22 tuần)." },
-      { id: "ph07", doc: "Phiếu điều tra", p: "P0", text: "Thêm mục mới 4.6: Tiền sử gia đình — Mẹ ruột mắc TSG/SG (0: Không / 1: Có)." },
-      { id: "ph08", doc: "Phiếu điều tra", p: "P1", text: "Mục 4.3: làm rõ là tiền sử bản thân thai phụ ở lần mang thai trước (tránh nhầm mẹ ruột)." },
-      { id: "ph09", doc: "Phiếu điều tra", p: "P1", text: "Kiểm tra Phần 5 (giữ cột MoM hiệu chỉnh) và Phần 6 (< 34w, < 37w, Kết luận chung, ngưỡng 1/100)." },
-      { id: "ph10", doc: "Phiếu điều tra", p: "P2", text: "Lưu thành bản v6 mới và đối chiếu nhất quán mã 0/1 với Bảng biến số." },
-
-      // 3. Hồ sơ bổ sung (7: 5 P0, 2 P1)
-      { id: "hs01", doc: "Hồ sơ bổ sung", p: "P0", text: "Soạn bộ bảng dự kiến kết quả (bảng câm) gửi riêng TS. Thái Quang Hùng duyệt." },
-      { id: "hs02", doc: "Hồ sơ bổ sung", p: "P0", text: "Soạn Phiếu đồng ý tham gia nghiên cứu cho phụ huynh / người giám hộ (thai phụ < 18 tuổi)." },
-      { id: "hs03", doc: "Hồ sơ bổ sung", p: "P0", text: "Liên hệ chính thức BUH: xác nhận HĐĐĐ, lưu lượng/tháng, nội dung LabConn, nội quy trực phỏng vấn." },
-      { id: "hs04", doc: "Hồ sơ bổ sung", p: "P0", text: "Hoàn thiện Bảng giải trình chỉnh sửa (Mục 4 trang này) để nộp kèm Thuyết minh." },
-      { id: "hs05", doc: "Hồ sơ bổ sung", p: "P0", text: "Hỏi Thư ký HĐ (ThS. Lê Ngọc Đan Châu) hạn chót nộp bản thuyết minh chỉnh sửa." },
-      { id: "hs06", doc: "Hồ sơ bổ sung", p: "P1", text: "Cài đặt & tập huấn sử dụng JASP hoặc R trong nhóm nghiên cứu." },
-      { id: "hs07", doc: "Hồ sơ bổ sung", p: "P1", text: "Tổ chức tập huấn chuyên môn trước thu mẫu cho 2/3 SV khóa YK25 chưa đi lâm sàng Sản." }
-    );
-
-    const EXPLAIN_ROWS = [
-      "Chuyển địa điểm từ BVĐK Thiện Hạnh sang BUH; đồng bộ toàn văn bản (TS. Hùng)",
-      "Bỏ cụm “/ cơ sở trọng điểm” trên trang bìa, chỉ giữ cấp cơ sở (TS. Hùng)",
-      "Chỉnh tên đề tài cho rõ nghĩa, thuận tai, dùng “thai phụ” (Hội đồng)",
-      "Đổi Mục tiêu 2 từ “Mô tả” sang “Xác định/Phân tích”; làm rõ mẫu số, mốc dự báo & địa điểm (Hội đồng)",
-      "Bổ sung số lượt sàng lọc/tháng tại BUH, rút gọn phần trùng lặp giữa Tổng quan và Tính cấp thiết (ThS. Linh, ThS. Hương, ThS. Châu)",
-      "Sửa số liệu 42% tử vong mẹ không trích dẫn (đối chiếu BYT 2024/2025) (ThS. Linh)",
-      "Sửa trích dẫn lệch số TLTK: Ho, PRESIDE (Riishede 2023), Cuenca-Gómez (2023) (ThS. Linh)",
-      "Bổ sung phân biệt tỷ lệ sàng lọc dương tính, tỷ lệ phát hiện và tỷ lệ mắc bệnh (ThS. Linh)",
-      "Giữ thai phụ < 18 tuổi trong tiêu chuẩn chọn và bổ sung giấy đồng ý bố/mẹ (người giám hộ) (TS. Hùng, ThS. Linh)",
-      "Bổ sung tiêu chuẩn loại trừ: đã dùng Aspirin dự phòng trước sàng lọc; giới hạn dị tật thai ở thời điểm sàng lọc (ThS. Hương, ThS. Linh)",
-      "Bỏ nội dung so sánh “Thai đơn hay đa thai” ở Nội dung 2 / phân tích (ThS. Hương, ThS. Linh, TS. Hùng)",
-      "Tăng cỡ mẫu (d = 0,03, tối thiểu ≥ 300 ca) và chuyển sang chọn mẫu hệ thống phân bổ 3–5 tháng (TS. Hùng, ThS. Châu, ThS. Linh)",
-      "Sửa quy trình 2 bước đúng thực tế BUH (XN chạy FMF, trả KQ sau 7–10 ngày qua LabConn); chuẩn hóa MAP, UtA-PI, PlGF, MoM, phiên bản FMF (ThS. Châu, ThS. Linh, TS. Hùng)",
-      "Sửa phân loại biến phụ thuộc (MAP, CRL, NT, UtA-PI, PlGF là đầu vào/độc lập); tách 2 biến KQ FMF và chốt mốc < 34w / < 37w (Hội đồng)",
-      "Bổ sung biến Tiền sử gia đình (mẹ ruột bị TSG) vào Bảng biến số & Phiếu điều tra (ThS. Hương, ThS. Châu, ThS. Linh)",
-      "Đồng nhất mã hóa 0: Không, 1: Có; gộp Con so/Con rạ (mốc ≥ 20–22 tuần); sửa Trình độ học vấn thành Thứ tự (ThS. Linh, ThS. Châu)",
-      "Sửa Hút thuốc lá (chủ động trong thai kỳ), Hỗ trợ sinh sản (2/3 nhóm), bỏ “Tiền sử” trước ĐTĐ 1/2 & THA mạn, làm rõ Tiền sử ĐTĐ thai kỳ và TS TSG/SG bản thân (ThS. Châu)",
-      "Thay phần mềm SPSS 27.0 bằng JASP hoặc R; báo cáo KTC 95%; cảnh báo hồi quy đa biến vòng lặp (TS. Hùng, ThS. Linh)",
-      "Làm rõ nguồn chi xét nghiệm (1,5–2 triệu), đạo đức nghiên cứu và hạn chế sai lệch chọn mẫu do chi phí/mùa lạnh/đặc thù BUH (TS. Hùng, ThS. Châu)",
-      "Sửa tiến độ Bảng 15.2 từ 03/2025 & 2026 sang 2027 (ThS. Hương, ThS. Linh)",
-      "Giải trình thù lao Chủ nhiệm (2.880.000đ vs 2.800.000đ), điều chỉnh Khoản 6 theo cỡ mẫu mới, ghi rõ chi phí xét nghiệm ngoài đề tài (ThS. Linh)",
-      "Cập nhật Phiếu điều tra (v6) đồng bộ với phụ lục Thuyết minh (ThS. Linh, ThS. Châu)",
-      "Soạn bộ bảng dự kiến kết quả (bảng câm) gửi riêng TS. Thái Quang Hùng (TS. Hùng)",
-      "Lập kế hoạch tập huấn cho 2/3 SV YK25 chưa đi lâm sàng Sản và phân công kiểm soát chất lượng (ThS. Hương, ThS. Linh)",
-      "Rà soát bảng Sản phẩm dự kiến (Mục 16) phục vụ nghiệm thu 2027 (Nhắc nhở cuối buổi họp)"
-    ];
-
-    const STORAGE_TASKS = "tsg2027_checklist_v1";
-    const STORAGE_EXPLAIN = "tsg2027_explain_v1";
-
-    let activeMember = MEMBERS[0].id;
-    let guidePriority = "ALL";
-    let taskPriority = "ALL";
-    let taskDoc = "ALL";
-
-    let taskState = {};
-    try { taskState = JSON.parse(localStorage.getItem(STORAGE_TASKS) || "{}"); } catch {}
-    let explainState = {};
-    try { explainState = JSON.parse(localStorage.getItem(STORAGE_EXPLAIN) || "{}"); } catch {}
-
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    function slugify(str) {
+      return str.toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
     }
 
-    function renderMembers() {
-      const cardsEl = document.getElementById("member-cards");
-      cardsEl.innerHTML = MEMBERS.map(m => `
-        <button class="score-card ${m.id === activeMember ? "active" : ""}" data-id="${m.id}" type="button" style="text-align:left; font-family:inherit;">
-          <div class="score-name">${m.name}</div>
-          <div class="score-role">${m.role}</div>
-          <div class="score-val">${m.score}<span>/100</span></div>
-        </button>
-      `).join("");
-
-      cardsEl.querySelectorAll(".score-card").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeMember = btn.dataset.id;
-          renderMembers();
-        });
+    function enhancePriorityBadges(root) {
+      root.querySelectorAll("code").forEach(el => {
+        const t = el.textContent.trim();
+        if (t === "P0" || t === "P1" || t === "P2" || t === "[P0]" || t === "[P1]" || t === "[P2]") {
+          const clean = t.replace(/[\[\]]/g, "");
+          const span = document.createElement("span");
+          span.className = `p-badge p-${clean}`;
+          span.textContent = clean;
+          el.replaceWith(span);
+        }
       });
-
-      const cur = MEMBERS.find(m => m.id === activeMember);
-      document.getElementById("member-detail").innerHTML = `
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline;">
-          <h3 style="margin:0; font-size:1.05rem;">${cur.name} — <span style="color:var(--accent);">${cur.score}/100</span></h3>
-          <span class="src-tag">9 tiêu chí: ${cur.breakdown}</span>
-        </div>
-        <ul>
-          ${cur.items.map(([txt, src]) => `<li>${txt} <span class="src-tag">${src}</span></li>`).join("")}
-        </ul>
-        <p style="margin:14px 0 0; font-size:0.82rem; color:var(--muted);">
-          3 thành viên còn lại (<strong>ThS. Nguyễn Tiến Công</strong>, <strong>ThS. Võ Văn Thành</strong>, <strong>ThS. Trần Thị Minh Hà</strong>) có mặt 7/7 theo Biên bản họp tr. 13; không có phiếu đánh giá riêng trong bản scan và không ghi nhận phát biểu tách biệt có nêu tên trong ghi âm.
-        </p>
-      `;
     }
 
-    function renderGuide() {
-      const q = document.getElementById("guide-search").value.trim().toLowerCase();
-      const filtered = GUIDE_ROWS.filter(r => {
-        const matchP = guidePriority === "ALL" || r[3] === guidePriority;
-        const matchQ = !q || r.join(" ").toLowerCase().includes(q);
-        return matchP && matchQ;
+    function wrapTables(root) {
+      root.querySelectorAll("table").forEach(tbl => {
+        const wrap = document.createElement("div");
+        wrap.className = "table-scroll";
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
       });
-      document.getElementById("guide-count").textContent = `Hiển thị ${filtered.length} / ${GUIDE_ROWS.length} mục`;
-      document.getElementById("guide-tbody").innerHTML = filtered.map(r => `
-        <tr>
-          <td><strong>${r[0]}</strong></td>
-          <td style="color:var(--muted);">${r[1]}</td>
-          <td>${r[2]}</td>
-          <td><span class="badge badge-${r[3]}">${r[3]}</span></td>
-          <td>${r[4]}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Không tìm thấy mục phù hợp.</td></tr>`;
     }
 
-    function updateProgress() {
-      const total = TASKS.length;
-      const done = TASKS.filter(t => taskState[t.id]).length;
+    function buildTOC(root) {
+      const toc = document.getElementById("toc");
+      toc.innerHTML = "";
+      root.querySelectorAll("h2, h3").forEach((h, i) => {
+        const id = slugify(h.textContent) || `muc-${i}`;
+        h.id = id;
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `#${id}`;
+        a.textContent = h.textContent;
+        if (h.tagName === "H3") a.className = "lvl-3";
+        li.appendChild(a);
+        toc.appendChild(li);
+      });
+    }
+
+    function updateProgress(root) {
+      const box = document.getElementById("progress-box");
+      const cbs = root.querySelectorAll('input[type="checkbox"]');
+      if (!cbs.length) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      const done = Array.from(cbs).filter(c => c.checked).length;
+      const total = cbs.length;
       const pct = Math.round((done / total) * 100);
-      document.getElementById("progress-text").innerHTML = `Đã hoàn thành <strong>${done} / ${total}</strong> đầu việc (${pct}%)`;
-      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("prog-label").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("prog-fill").style.width = `${pct}%`;
     }
 
-    function renderChecklist() {
-      const q = document.getElementById("task-search").value.trim().toLowerCase();
-      const groups = ["Thuyết minh", "Phiếu điều tra", "Hồ sơ bổ sung"];
-      const container = document.getElementById("checklist-container");
-
-      let html = "";
-      groups.forEach(g => {
-        if (taskDoc !== "ALL" && taskDoc !== g) return;
-        const list = TASKS.filter(t => t.doc === g && (taskPriority === "ALL" || t.p === taskPriority) && (!q || t.text.toLowerCase().includes(q)));
-        if (!list.length) return;
-        const gDone = list.filter(t => taskState[t.id]).length;
-        html += `<div class="group-title"><span>${g}</span><span class="group-count">${gDone}/${list.length} hoàn thành</span></div>`;
-        html += `<div class="task-list">` + list.map(t => `
-          <label class="task-item ${taskState[t.id] ? "done" : ""}">
-            <input type="checkbox" data-id="${t.id}" ${taskState[t.id] ? "checked" : ""} />
-            <div class="task-body">
-              <div class="task-text"><span class="badge badge-${t.p}" style="margin-right:6px;">${t.p}</span>${esc(t.text)}</div>
-            </div>
-          </label>
-        `).join("") + `</div>`;
-      });
-
-      container.innerHTML = html || `<div class="card" style="text-align:center; color:var(--muted);">Không có đầu việc khớp bộ lọc.</div>`;
-      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    function setupCheckboxes(root) {
+      const cbs = root.querySelectorAll('input[type="checkbox"]');
+      cbs.forEach((cb, i) => {
+        cb.disabled = false;
+        const key = `${currentDoc}_${i}`;
+        cb.checked = !!checkState[key];
+        const li = cb.closest("li");
+        if (li) li.classList.toggle("checked-item", cb.checked);
         cb.addEventListener("change", () => {
-          taskState[cb.dataset.id] = cb.checked;
-          localStorage.setItem(STORAGE_TASKS, JSON.stringify(taskState));
-          updateProgress();
-          renderChecklist();
+          checkState[key] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkState));
+          if (li) li.classList.toggle("checked-item", cb.checked);
+          updateProgress(root);
         });
       });
-      updateProgress();
+      updateProgress(root);
     }
 
-    function renderExplain() {
-      const tbody = document.getElementById("explain-tbody");
-      tbody.innerHTML = EXPLAIN_ROWS.map((comment, idx) => {
-        const key = idx + 1;
-        const saved = explainState[key] || { reply: "", loc: "" };
-        return `
-          <tr>
-            <td style="text-align:center; font-weight:600; color:var(--muted);">${key}</td>
-            <td>${esc(comment)}</td>
-            <td><textarea rows="2" data-idx="${key}" data-field="reply" placeholder="Nhập nội dung giải trình & chỉnh sửa...">${esc(saved.reply)}</textarea></td>
-            <td><input type="text" data-idx="${key}" data-field="loc" placeholder="VD: Mục 14.1, tr. 15" value="${esc(saved.loc)}" /></td>
-          </tr>
-        `;
-      }).join("");
+    async function loadDoc(key) {
+      currentDoc = key;
+      const info = DOCS[key];
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.doc === key));
+      const rawLink = document.getElementById("raw-link");
+      rawLink.href = info.file;
+      rawLink.download = info.name;
 
-      tbody.querySelectorAll("textarea, input").forEach(el => {
-        el.addEventListener("input", () => {
-          const idx = el.dataset.idx;
-          const field = el.dataset.field;
-          if (!explainState[idx]) explainState[idx] = { reply: "", loc: "" };
-          explainState[idx][field] = el.value;
-          localStorage.setItem(STORAGE_EXPLAIN, JSON.stringify(explainState));
-        });
-      });
+      const contentEl = document.getElementById("content");
+      if (!cache[key]) {
+        contentEl.innerHTML = `<div class="loading">Đang tải ${info.name}...</div>`;
+        const res = await fetch(info.file);
+        if (!res.ok) {
+          contentEl.innerHTML = `<div class="loading">Không tải được file ${info.name}.</div>`;
+          return;
+        }
+        cache[key] = await res.text();
+      }
+
+      contentEl.innerHTML = marked.parse(cache[key], { gfm: true, breaks: false });
+      wrapTables(contentEl);
+      enhancePriorityBadges(contentEl);
+      buildTOC(contentEl);
+      setupCheckboxes(contentEl);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function bindFilterGroup(groupId, onChange) {
-      const grp = document.getElementById(groupId);
-      grp.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          grp.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          onChange(btn.dataset.val);
-        });
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.doc;
+        location.hash = key;
+        loadDoc(key);
       });
-    }
-
-    bindFilterGroup("guide-priority-filter", val => { guidePriority = val; renderGuide(); });
-    bindFilterGroup("task-priority-filter", val => { taskPriority = val; renderChecklist(); });
-    bindFilterGroup("task-doc-filter", val => { taskDoc = val; renderChecklist(); });
-
-    document.getElementById("guide-search").addEventListener("input", renderGuide);
-    document.getElementById("task-search").addEventListener("input", renderChecklist);
-
-    document.getElementById("reset-checklist").addEventListener("click", () => {
-      if (!confirm("Đặt lại toàn bộ dấu tích trên 42 đầu việc?")) return;
-      taskState = {};
-      localStorage.removeItem(STORAGE_TASKS);
-      renderChecklist();
     });
 
-    document.getElementById("clear-explain").addEventListener("click", () => {
-      if (!confirm("Xóa toàn bộ nội dung nháp trong Bảng giải trình?")) return;
-      explainState = {};
-      localStorage.removeItem(STORAGE_EXPLAIN);
-      renderExplain();
+    document.getElementById("reset-prog").addEventListener("click", () => {
+      if (!confirm("Đặt lại toàn bộ dấu tích trên checklist?")) return;
+      checkState = {};
+      localStorage.removeItem(STORAGE_KEY);
+      setupCheckboxes(document.getElementById("content"));
     });
 
-    document.getElementById("export-csv").addEventListener("click", () => {
-      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const rows = [["STT", "Nội dung góp ý của Hội đồng", "Ý kiến giải trình & Nội dung đã chỉnh sửa", "Vị trí đã sửa (Mục/Trang)"]];
-      EXPLAIN_ROWS.forEach((c, i) => {
-        const s = explainState[i + 1] || { reply: "", loc: "" };
-        rows.push([i + 1, c, s.reply, s.loc]);
-      });
-      const csv = "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Bang_giai_trinh_Hoi_dong_TSG_2027.csv";
-      a.click();
-    });
-
-    // Init
-    renderMembers();
-    renderGuide();
-    renderChecklist();
-    renderExplain();
+    const initial = location.hash === "#checklist" ? "checklist" : "report";
+    loadDoc(initial);
   </script>
 </body>
 </html>
